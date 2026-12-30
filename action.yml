@@ -1,0 +1,26 @@
+name: Release with andoncd
+description: Hand the version you just built to andoncd, which rolls it out, checks it and rolls it back if something is wrong.
+author: andoncd
+branding:
+  icon: upload-cloud
+  color: green
+inputs:
+  token:
+    description: An API token that can only start releases of one pipeline. Keep it in a secret.
+    required: true
+  parameters:
+    description: What to release, one name=value on each line, such as version=1.4.2.
+    required: false
+    default: ''
+  host:
+    description: The address of your andoncd server.
+    required: false
+    default: https://andoncd.com
+outputs:
+  run-id:
+    description: The ID of the run that was started.
+  run-url:
+    description: The run's page, where you can watch it, approve it or roll it back.
+runs:
+  using: node24
+  main: index.js
