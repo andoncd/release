@@ -2,6 +2,8 @@
 
 Hands the version you just built to [andoncd](https://andoncd.com). It rolls that version out stage by stage, checks each one, and puts the version before back if something is wrong.
 
+[Watch it happen in a one-minute film](https://andoncd.com/#film): a security update goes out by itself, fails in production and is rolled back.
+
 ```yaml
 - uses: andoncd/release@v1
   with:
